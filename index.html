@@ -197,7 +197,7 @@
   [hidden]{display:none !important}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   @media(prefers-reduced-motion:reduce){*{transition:none !important}}
-</style>
+.byline-link{padding:0;font:inherit;color:var(--silver);text-decoration:underline;text-underline-offset:3px} .writer-hero{display:flex;flex-direction:column;gap:1rem} @media(min-width:640px){.writer-hero{flex-direction:row;align-items:center}} .writer-badge{flex:0 0 auto;width:8.5rem;height:8.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;border:3px solid var(--accent);background:var(--navy-deep);color:var(--accent);box-shadow:6px 6px 0 var(--red);transform:rotate(-2deg)} .writer-badge strong{font-size:3.5rem;line-height:.9;letter-spacing:.02em} .writer-badge span{font-size:.6875rem;font-weight:900;text-transform:uppercase;font-style:italic;color:var(--silver-pale);text-align:center} .writer-name{margin:0;font-size:2.75rem;line-height:.95;color:var(--silver-pale)} .writer-role{margin:.375rem 0 0;font-size:.875rem;font-weight:900;text-transform:uppercase;font-style:italic;color:var(--accent)} .writer-tagline{margin:.5rem 0 0;font-size:1.375rem;font-weight:900;font-style:italic;line-height:1.2;color:var(--silver)} .writer-bio{margin:.75rem 0 0;line-height:1.65;max-width:44rem} .writer-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem} .writer-chip{border:2px solid var(--border);background:var(--navy);padding:.25rem .625rem;font-size:.75rem;font-weight:900;text-transform:uppercase;font-style:italic;color:var(--silver-pale)} .writer-review{display:flex;gap:.875rem;width:100%;padding:.875rem 0;border-bottom:1px solid rgba(255,255,255,.15);text-align:left;align-items:flex-start} .writer-review:first-child{padding-top:.25rem} .writer-review:last-child{border-bottom:0;padding-bottom:.25rem} .writer-review img{width:3.5rem;height:5.25rem;object-fit:cover;border:2px solid var(--border);flex:0 0 auto;background:var(--navy-deep)} .writer-review-title{display:block;font-size:1.0625rem;font-weight:900;font-style:italic;line-height:1.25;color:var(--silver-pale)} .writer-review:hover .writer-review-title{text-decoration:underline;text-underline-offset:3px} .writer-review-meta{display:block;margin-top:.25rem;font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--dim)} .writer-review-excerpt{display:block;margin-top:.375rem;font-size:.875rem;line-height:1.5;color:var(--silver)} .writer-links{display:flex;flex-wrap:wrap;gap:.625rem} .writer-links .btn{min-width:10rem} .writer-note{margin:.75rem 0 0;font-size:.875rem;font-weight:700;line-height:1.5;color:var(--dim)} </style>
 </head>
 <body>
 <div class="wrap">
@@ -220,7 +220,7 @@
     <button type="button" class="nav-btn" data-nav="tv" aria-pressed="false">TV</button>
     <button type="button" class="nav-btn" data-nav="radar" aria-pressed="false">On The Radar</button>
     <button type="button" class="nav-btn" data-nav="january" aria-pressed="false">Jan 2027 Horror</button>
-    <label class="search">Search
+    <button type="button" class="nav-btn" data-nav="writer" aria-pressed="false">JohnnyPeps</button><label class="search">Search
       <input id="search" type="search" aria-label="Search reviews" placeholder="title, tag, grudge…" />
     </label>
   </nav>
@@ -488,7 +488,7 @@ function renderArticle(id,target){
     '<button type="button" class="back-btn" id="back">\u2190 Front Page</button>'+
     '<article class="full">'+kicker(review)+
     "<h1>"+esc(review.headline)+"</h1>"+
-    '<p class="byline">by JohnnyPeps \u00b7 '+esc(fmtDate(review.publishedAt))+
+    '<p class="byline">by <button type="button" class="byline-link" data-writer>JohnnyPeps</button> \u00b7 '+esc(fmtDate(review.publishedAt))+
       (review.tags?" \u00b7 "+esc(review.tags):"")+"</p>"+
     '<div class="article-body">'+poster(review,"poster-article")+bodyHtml+"</div>"+
     (review.sourceUrl ? '<p class="source">Originally published on '+
@@ -585,7 +585,7 @@ function renderJanuary(){
   window.scrollTo(0,0);
 }
 
-function setNav(active){
+function renderWriter(){ frontEl.hidden=true; pageEl.hidden=false; setNav("writer"); try{history.replaceState(null,"","#johnnypeps");}catch(e){} var reviews=REVIEWS.slice().sort(function(a,b){return String(b.publishedAt||"").localeCompare(String(a.publishedAt||""));}); var list=""; reviews.forEach(function(r){list+='<button type="button" class="writer-review" data-writer-open="'+r.id+'">'+(r.poster?'<img src="'+esc(r.poster)+'" alt="'+esc(r.posterAlt||r.headline)+'">':"")+'<span><span class="writer-review-title">'+esc(r.headline)+'</span><span class="writer-review-meta">'+esc(r.subjectTitle||"")+(r.year?" ("+esc(r.year)+")":"")+" \u00b7 "+(r.mediaType==="tv"?"TV":"Movie")+(r.publishedAt?" \u00b7 "+esc(fmtDate(r.publishedAt)):"")+'</span><span class="writer-review-excerpt">'+esc(excerpt(r,150))+'</span></span></button>';}); var hero='<div class="writer-hero"><div class="writer-badge" aria-hidden="true"><strong class="display">JP</strong><span>Johnny<br>Peps</span></div><div><h2 class="writer-name display">JohnnyPeps</h2><p class="writer-role">Writer \u00b7 Movie &amp; TV Reviews</p><p class="writer-tagline">No studio polish. Just the take.</p><p class="writer-bio">JohnnyPeps is the writer behind The Screening Room, filing spoiler-conscious reviews of movies and TV from a fan\u2019s seat \u2014 big franchises, horror, prestige swings and the occasional sacred cow included. Expect a clear verdict, a few strong opinions and room to argue back in Reel Talk.</p><div class="writer-chips"><span class="writer-chip">'+REVIEWS.length+' reviews filed</span><span class="writer-chip">Movies &amp; TV</span><span class="writer-chip">Horror friendly</span><span class="writer-chip">Spoilers flagged</span></div></div></div>'; var links='<div class="writer-links"><a class="btn" href="https://facebook.com/profile.php?id=61598148546024" target="_blank" rel="noopener">Facebook Page</a><a class="btn" href="https://youtube.com/@TheScreeningRoomReviews" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://johnnypeps.github.io/JohnnyPeps/" target="_blank" rel="noopener">Portfolio</a></div><p class="writer-note">Follow the reviews on Facebook and YouTube, or head to the portfolio for JohnnyPeps\u2019 games, stories and other projects.</p>'; pageEl.innerHTML='<button type="button" class="back-btn" id="back">\u2190 Front Page</button>'+box("Writer Profile",hero)+box("Reviews by JohnnyPeps",list)+box("Follow JohnnyPeps",links); document.getElementById("back").addEventListener("click",function(){filter="all";setNav("all");renderFront();window.scrollTo(0,0);}); window.scrollTo(0,0); } function setNav(active){
   var btns = document.querySelectorAll("[data-nav]");
   btns.forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-nav")===active ? "true":"false");
@@ -610,7 +610,7 @@ document.querySelectorAll("[data-nav]").forEach(function(btn){
     var nav = btn.getAttribute("data-nav");
     setNav(nav);
     if (nav==="radar"){ renderRadar(); return; }
-    if (nav==="january"){ renderJanuary(); return; }
+    if (nav==="writer") { renderWriter(); return; } if (nav==="january") { renderJanuary(); return; }
     filter = nav;
     renderFront();
   });
@@ -621,7 +621,6 @@ searchEl.addEventListener("input",function(){
   renderFront();
 });
 
-renderFront();
-</script>
+document.addEventListener("click",function(e){var w=e.target.closest?e.target.closest("[data-writer]"):null;if(w){renderWriter();return;}var o=e.target.closest?e.target.closest("[data-writer-open]"):null;if(o){renderArticle(parseInt(o.getAttribute("data-writer-open"),10));}}); if(location.hash==="#johnnypeps"||location.hash==="#writer"){renderWriter();}else{renderFront();} </script>
 </body>
 </html>
